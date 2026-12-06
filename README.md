@@ -123,6 +123,52 @@ npm run send -- --queue-url "$QUEUE_URL" --messages 100 --groups 10 --run-id rep
 npm run send -- --queue-url "$QUEUE_URL" --messages 100 --groups 10 --run-id replay-demo
 ```
 
+## Seeing a full batch
+
+Batch size is a ceiling, not a target. Lambda invokes the function as soon as one of these happens:
+
+- **The batch is full:** it holds 10,000 messages.
+- **The batch window runs out:** 5 seconds in this stack.
+- **The payload hits 6 MB:** Lambda's invoke payload limit.
+
+When you send from your laptop, messages trickle in at a few hundred per batch window, so each invocation gets a few hundred messages. That's the stack working as it should. Provisioned mode also runs at least 2 pollers, and each poller builds its own batches, so a busy queue is split between them.
+
+To see big batches, pause the consumer, fill the queue, then switch the consumer back on. First find the function and its event source mapping:
+
+```bash
+FUNCTION_NAME=$(aws cloudformation describe-stacks \
+  --stack-name SqsFifoIdempotentBatchesStack \
+  --query "Stacks[0].Outputs[?OutputKey=='ConsumerFunctionName'].OutputValue" \
+  --output text)
+
+MAPPING_ID=$(aws lambda list-event-source-mappings \
+  --function-name "$FUNCTION_NAME" \
+  --query "EventSourceMappings[0].UUID" \
+  --output text)
+```
+
+Then pause, fill and resume. Use at least 1,000 orders, because a batch holds at most 10 messages from each order:
+
+```bash
+aws lambda update-event-source-mapping --uuid "$MAPPING_ID" --no-enabled
+# wait until the mapping's State is Disabled
+aws lambda get-event-source-mapping --uuid "$MAPPING_ID" --query State
+
+npm run send -- --queue-url "$QUEUE_URL" --messages 10000 --groups 1000
+
+aws lambda update-event-source-mapping --uuid "$MAPPING_ID" --enabled
+```
+
+The backlog is still shared between the pollers, so expect a handful of large batches rather than exactly one of 10,000.
+
+To see the size of every batch, run this CloudWatch Logs Insights query against the consumer's log group:
+
+```text
+filter message = "Batch processed"
+| fields @timestamp, received, failed
+| sort @timestamp asc
+```
+
 ## Clean up
 
 Everything in the stack is set to be deleted with it, so this leaves nothing behind:
