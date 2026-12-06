@@ -1,0 +1,48 @@
+{
+  "name": "sqs-fifo-idempotent-batches",
+  "version": "1.0.0",
+  "description": "SQS FIFO can now hand Lambda 10,000 messages at once. Here's how to stop one bad message ruining the whole lot.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "synth": "cdk synth --quiet",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy",
+    "send": "tsx scripts/send-messages.ts",
+    "verify": "npm run format:check && npm run lint && npm run build && npm test && npm run synth"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/batch": "2.37.0",
+    "@aws-lambda-powertools/logger": "2.37.0",
+    "@aws-sdk/client-dynamodb": "3.1184.0",
+    "@aws-sdk/client-sqs": "3.1184.0",
+    "@aws-sdk/lib-dynamodb": "3.1184.0",
+    "aws-cdk-lib": "^2.278.0",
+    "cdk-nag": "^3.1.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/aws-lambda": "^8.10.164",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.10.0",
+    "aws-cdk": "^2.1149.0",
+    "aws-sdk-client-mock": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.2",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
