@@ -1,8 +1,8 @@
-# Bigger Batches, Bigger Blast Radius: Idempotent Lambda Consumers for 10,000-Message SQS FIFO Batches ⏱️
+# 10,000 Messages in One Lambda Batch? Make Your FIFO Consumer Idempotent First 💥
 
 [![ci](https://github.com/JCDubs/sqs-fifo-idempotent-batches/actions/workflows/ci.yml/badge.svg)](https://github.com/JCDubs/sqs-fifo-idempotent-batches/actions/workflows/ci.yml)
 
-Companion code for my blog post **[Bigger Batches, Bigger Blast Radius: Idempotent Lambda Consumers for 10,000-Message SQS FIFO Batches ⏱️](https://jcdubs.com/blog/sqs-fifo-big-batches)**.
+Companion code for my blog post **[10,000 Messages in One Lambda Batch? Make Your FIFO Consumer Idempotent First 💥](https://jcdubs.com/blog/sqs-fifo-big-batches)**.
 
 SQS FIFO can now hand Lambda up to 10,000 messages at once, and on-demand functions with event sources can run for up to 30 minutes. That's great news, as long as one bad message can't drag the whole batch back onto the queue with it.
 
