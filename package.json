@@ -20,7 +20,7 @@
     "verify": "npm run format:check && npm run lint && npm run build && npm test && npm run synth"
   },
   "dependencies": {
-    "@aws-lambda-powertools/batch": "2.37.0",
+    "@aws-lambda-powertools/batch": "2.38.0",
     "@aws-lambda-powertools/logger": "2.37.0",
     "@aws-sdk/client-dynamodb": "3.1184.0",
     "@aws-sdk/client-sqs": "3.1184.0",
